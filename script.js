@@ -1,49 +1,94 @@
-//Utilize este array para trabalhar com a lista de tarefas
+// Utilize este array para trabalhar com a lista de tarefas
 let tarefas = [];
 
 function adicionarLista(){
-    //Selecionando os elementos da página html input
+    // Selecionando o elemento input
     const campoTarefa = document.getElementById("inputTarefa");
     let textoTarefa = campoTarefa.value;
 
-    //Limpando e colocando em maíusculas   
-    // ***** Inclua o comando para tratar o texto aqui 
-    
-    //Verifique se a tarefa já foi criada!!!
-    //Adicionando no array tarefas
+    // Limpando espaços e colocando em maiúsculas
+    textoTarefa = textoTarefa.trim().toUpperCase();
+
+    // Verificando se o campo está vazio
+    if (textoTarefa === "") {
+        alert("Digite uma tarefa válida!");
+        return;
+    }
+
+    // Verificando se a tarefa já existe
+    if (tarefas.includes(textoTarefa)) {
+        alert("Essa tarefa já foi adicionada!");
+        campoTarefa.value = "";
+        return;
+    }
+
+    // Adicionando no array tarefas
     tarefas.push(textoTarefa);
     
-    
-    //Chamando a função incluir tarefa
-    incluirTarefaLista(textoTarefa)
+    // Chamando a função para incluir a tarefa na lista HTML
+    incluirTarefaLista(textoTarefa);
        
-    //Limpando o campo de entrada da Tarefa após a inclusão na lista
-    // ***** Inclua o comando para limpar o campo aqui
-    
-   
+    // Limpando o campo de entrada após a inclusão
+    campoTarefa.value = "";
 }
 
 function incluirTarefaLista(textoTarefa){
 
-    //Selecionando os elementos da página html input e lista
+    // Selecionando a lista
     const listaTarefas = document.getElementById("listaTarefas");
     
-    //Criando um novo elemento item-lista
+    // Criando o item da lista
     const novaTarefa = document.createElement("li");
     
-    //Incluindo o novo elemento na lista
-    listaTarefas.appendChild(novaTarefa);
+    // Colocando o texto da tarefa
+    novaTarefa.textContent = textoTarefa;
+
+    // Adicionando classe ao item
+    novaTarefa.classList.add("item-tarefa");
     
-    //Colocando a classe no novo item da lista
-    novaTarefa.classList.add("item-tarefa");  
+    // Incluindo o item na lista
+    listaTarefas.appendChild(novaTarefa);
 
-    //Incluindo o texto e botão de excluir no novo item da lista
-    novaTarefa.innerHTML = `
-        <span>${textoTarefa}</span>
-        <div class="divLixeira">
-            <img class="btnLixeira" onclick="excluirTarefa(this)" src="lixeira.png">
-        </div>`
+//Incluindo o texto e botão de excluir no novo item da lista
+novaTarefa.innerHTML = `
+<span>${textoTarefa}</span>
+<div class="divLixeira">
+    <img class="btnLixeira" onclick="excluirTarefa(this)" src="lixeira.png">
+</div>`
+}
 
+function limparLista() {
+    // Limpando o array
+    tarefas = [];
+
+    // Limpando a lista da tela
+    const listaTarefas = document.getElementById("listaTarefas");
+    listaTarefas.innerHTML = "";
+}
+
+//Função para limpar toda a lista de tarefas
+function limparLista() {
+    // Limpa o array
+    tarefas = [];
+
+    // Limpa a lista exibida na tela
+    const listaTarefas = document.getElementById("listaTarefas");
+    listaTarefas.innerHTML = "";
+}
+
+// Função para ordenar a lista de tarefas
+function ordenarLista() {
+    // Ordena o array em ordem alfabética
+    tarefas.sort();
+
+    // Limpa a lista atual
+    const listaTarefas = document.getElementById("listaTarefas");
+    listaTarefas.innerHTML = "";
+
+    // Recria a lista já ordenada
+    tarefas.forEach(function(tarefa) {
+        incluirTarefaLista(tarefa);
+    });
 }
 
 function excluirTarefa(tarefa){
@@ -52,4 +97,3 @@ function excluirTarefa(tarefa){
     tarefas = tarefas.filter(tarefa => tarefa != textoTarefa);
     tarefaClicada.remove();
 }
-
